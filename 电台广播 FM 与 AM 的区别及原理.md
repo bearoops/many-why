@@ -1,195 +1,183 @@
-# 电台广播：FM 与 AM 的区别及原理
+# 电台广播系统：FM 与 AM 的技术原理
 
-> **来源**：[DeepSeek 分享对话](https://chat.deepseek.com/share/d8y33n2w5bk1dxilot)
-> **保存日期**：2026-12-17
-> **主题**：广播 · 电磁波 · FM · AM · 调制与解调
+> **文档类型**：技术整理稿（由对话整理为技术文档）
+> **原始来源**：[DeepSeek 分享对话](https://chat.deepseek.com/share/d8y33n2w5bk1dxilot)
+> **整理日期**：2026-12-17
+> **关键词**：广播 · 电磁波 · FM · AM · 调制 · 解调 · 频谱分配
 
-以下为原对话的完整问答记录（保留联网检索的引用来源链接）。
-
----
-
-## Q1. 电台 FM 与 AM 有什么区别？
-
-FM 与 AM 的核心区别在于**调制方式不同**：AM 改变的是载波的**振幅**，而 FM 改变的是载波的**频率**。这直接决定了它们在音质、抗干扰能力和覆盖范围上的差异。[-1](https://cloud.kepuchina.cn/newSearch/imgText?from=1&id=6921838168773246976&is_self=2#1)[-3](https://iopscience.iop.org/book/mono/978-0-7503-5212-3/chapter/bk978-0-7503-5212-3ch13.pdf#2)
-
-### 调制方式与频率波段
-
-- **AM（调幅）**：让高频载波的**幅度**随声音信号变化。工作在中频波段，通常为 **535 kHz – 1.7 MHz**（中波）。[-4](https://gxt.hunan.gov.cn/gxt/wxd_ycl/hyzx_ycl/kpyd_ycl/201202/t20120222_8127999.html#1)
-- **FM（调频）**：让高频载波的**频率**随声音信号变化，幅度保持不变。工作在甚高频波段，通常为 **88 MHz – 108 MHz**。[-4](https://gxt.hunan.gov.cn/gxt/wxd_ycl/hyzx_ycl/kpyd_ycl/201202/t20120222_8127999.html#1)
-
-### 音质与抗干扰
-
-- **音质**：FM 带宽更大，频率响应更宽，音质明显优于 AM，适合播放音乐。AM 带宽较窄，音质一般，更适合谈话类节目。[-5](https://www.acma.gov.au/sites/default/files/2019-06/future_delivery_of_radio_services_docx.docx#2)[-7](https://www.crms.go.kr/lay1/S1T456C458/contents.do#1)
-- **抗干扰**：FM 对幅度噪声（如电器火花、闪电）有很强的免疫力，接收更干净。AM 容易受此类电气噪声干扰，信号容易被污染。[-3](https://iopscience.iop.org/book/mono/978-0-7503-5212-3/chapter/bk978-0-7503-5212-3ch13.pdf#2)[-5](https://www.acma.gov.au/sites/default/files/2019-06/future_delivery_of_radio_services_docx.docx#2)[-9](https://www.taylorfrancis.com/chapters/mono/10.4324/9780240824628-19/engineering-john-hendricks-bruce-mims?context=ubx#1)
-
-### 传播距离与覆盖
-
-- **AM**：波长较长，能绕过建筑物、山丘等障碍物，且可通过地波传播，**覆盖范围广**，适合大范围或偏远地区广播。[-3](https://iopscience.iop.org/book/mono/978-0-7503-5212-3/chapter/bk978-0-7503-5212-3ch13.pdf#2)[-5](https://www.acma.gov.au/sites/default/files/2019-06/future_delivery_of_radio_services_docx.docx#2)[-8](https://www.ofcom.org.uk/__data/assets/pdf_file/0023/71762/july16_invitation_for_cr_applications_on_am.pdf#1)
-- **FM**：波长较短，主要靠**视距传播**（直线传播），覆盖范围相对较小，通常局限于城市及周边。不过，FM 发射天线可以做得更小，便于架设在屋顶等位置。[-2](https://www.sciencedirect.com/science/chapter/bookseries/abs/pii/S0065253908611087#1)[-3](https://iopscience.iop.org/book/mono/978-0-7503-5212-3/chapter/bk978-0-7503-5212-3ch13.pdf#2)[-5](https://www.acma.gov.au/sites/default/files/2019-06/future_delivery_of_radio_services_docx.docx#2)
-
-### 其他差异
-
-- **立体声**：FM 更容易实现立体声广播；AM 通常为单声道。[-7](https://www.crms.go.kr/lay1/S1T456C458/contents.do#1)[-8](https://www.ofcom.org.uk/__data/assets/pdf_file/0023/71762/july16_invitation_for_cr_applications_on_am.pdf#1)
-- **夜间干扰**：AM 在夜间容易受到远处电台的同频干扰，覆盖范围会缩小；FM 则没有这个问题。[-8](https://www.ofcom.org.uk/__data/assets/pdf_file/0023/71762/july16_invitation_for_cr_applications_on_am.pdf#1)
-
-总的来说，**FM 胜在音质好、抗干扰强**，适合城市音乐广播；**AM 胜在覆盖远、绕射能力强**，适合大范围覆盖和谈话节目。
+本文档梳理调幅（AM）与调频（FM）广播的核心原理，涵盖频率单位、调制方式、波段划分、信号收发链路、解调实现以及带宽计算。正文保留原始资料中的引用链接。
 
 ---
 
-## Q2. 不同节目是怎么分配波段的？
+## 1. 概述
 
-不同节目并非按“节目类型”来分配波段，而是**先由国际电信联盟（ITU）划分出固定的频率区间给广播业务，再由各国在区间内按频道间隔分配给具体电台**。AM 和 FM 的波段划分是历史沿袭和技术特性共同作用的结果，与节目内容（音乐或谈话）没有直接的绑定规则。
+AM 与 FM 是两种模拟调制广播方式，其根本差异在于**被调制的载波参数不同**：AM 改变载波的**振幅**，FM 改变载波的**频率**。这一差异进一步决定了两者在音质、抗干扰能力、传播距离、立体声支持等方面的表现。[-1](https://cloud.kepuchina.cn/newSearch/imgText?from=1&id=6921838168773246976&is_self=2#1)[-3](https://iopscience.iop.org/book/mono/978-0-7503-5212-3/chapter/bk978-0-7503-5212-3ch13.pdf#2)
 
-### 波段划分是“历史与技术”的结果，不是按节目内容定的
-
-AM 广播出现远早于 FM，早期技术有限，AM 被安排在较低的中频波段（约 535–1705 kHz）。FM 由埃德温·阿姆斯特朗发明，初衷是为了获得高保真、无静电干扰的音乐广播，因此被安排到更高的甚高频波段（88–108 MHz）。所以，**波段本身是先划定的，节目类型只是后来根据音质特点自然匹配的结果**：FM 音质好，多放音乐；AM 覆盖远，多用于谈话和新闻。[-4](https://gxt.hunan.gov.cn/gxt/wxd_ycl/hyzx_ycl/kpyd_ycl/201202/t20120222_8127999.html#1)
-
-### 具体频道怎么分配：靠“频道间隔”和“频率指配”
-
-在划定的波段内，每个电台占用一个“频道”，频道之间留有固定间隔以防干扰。
-
-**FM 波段（以美国 FCC 规则为例）**
-
-- 范围：88.0–108.0 MHz，共划分为 **100 个频道**。
-- 每个频道带宽 **200 kHz**。
-- 中心频率从 88.1 MHz 开始，以 0.2 MHz 递增，所以实际台标频率总是以 **.1、.3、.5、.7、.9** 结尾（如 88.1、88.3、88.5）。[-1](https://www.fcc.gov/media/radio/fm-frequencies-end-odd-decimal#1)
-- 其他国家可能不同，例如有些国家会使用偶数小数（如 106.2 MHz）。[-1](https://www.fcc.gov/media/radio/fm-frequencies-end-odd-decimal#1)
-
-**AM 波段（以美国 FCC 规则为例）**
-
-- 范围：540–1700 kHz，以 **10 kHz** 为步进分配（540、550、560……）。[-1](https://www.fcc.gov/media/radio/fm-frequencies-end-odd-decimal#1)
-- 每个 AM 电台最大带宽 **10 kHz**（中心频率上下各 5 kHz）。[-1](https://www.fcc.gov/media/radio/fm-frequencies-end-odd-decimal#1)
-- 许多地区（如欧洲、部分亚洲国家）使用 **9 kHz** 间隔。[-1](https://www.fcc.gov/media/radio/fm-frequencies-end-odd-decimal#1)
-
-### 谁来决定哪个电台用哪个频率？
-
-具体到“某个节目用哪个频率”，是由各国的无线电管理机构（如美国的 FCC、中国的工信部无线电管理局）通过**频率指配**来完成的。这是一个复杂的规划过程，需要考虑：
-
-- **避免同频和邻频干扰**：同一地区或邻近地区的电台不能使用相同或太近的频率。
-- **覆盖范围与功率**：AM 电台按覆盖类型（如城市、区域、广域）分配不同功率和频率。[-13](https://www.itu.int/dms_pub/itu-r/md/15/wrs16/c/R15-WRS16-C-0023!!PDF-C.pdf#1)
-- **国际协调**：因为无线电波会跨国传播，相邻国家需要协调频率使用，例如中美洲和加勒比地区有专门的 AM 规划协议（RJ81）。[-13](https://www.itu.int/dms_pub/itu-r/md/15/wrs16/c/R15-WRS16-C-0023!!PDF-C.pdf#1)
-
-所以，你听到的某个 FM 音乐台或 AM 新闻台，其频率是管理机构的规划结果，而不是因为“音乐就该在 100 MHz，新闻就该在 1000 kHz”。
-
-> 原文此处标注：15 个网页
+| 特性 | AM（调幅） | FM（调频） |
+| --- | --- | --- |
+| 调制对象 | 载波振幅 | 载波频率（振幅恒定） |
+| 典型波段 | 中波，约 535 kHz – 1.7 MHz | 甚高频，约 88 – 108 MHz |
+| 音质 | 带宽窄，适合语音/谈话 | 带宽宽，适合音乐 |
+| 抗幅度干扰 | 弱，易受电气噪声影响 | 强，对幅度噪声免疫 |
+| 传播方式 | 地波 + 绕射，覆盖范围大 | 视距传播，覆盖范围小 |
+| 立体声 | 通常为单声道 | 支持立体声 |
+| 夜间干扰 | 易受远处同频台干扰 | 基本无此问题 |
 
 ---
 
-## Q3. Hz 是什么
+## 2. 基础概念
 
-**Hz（赫兹）是频率的单位**，表示每秒钟周期性变化的次数。1 Hz 就是每秒发生 1 次振动或循环。
+### 2.1 频率与 Hz
 
-### 基本含义
+**Hz（赫兹）是频率的单位**，表示每秒钟周期性变化的次数：1 Hz = 每秒 1 次振动或循环。常用倍率单位为 kHz（10³ Hz）、MHz（10⁶ Hz）、GHz（10⁹ Hz）。
 
-- **1 Hz = 每秒 1 次**。比如一个波每秒上下振动 1 次，频率就是 1 Hz。
-- 更大的单位：**kHz**（千赫，10³ Hz）、**MHz**（兆赫，10⁶ Hz）、**GHz**（吉赫，10⁹ Hz）。
+广播电台所说的“频率”即以 Hz 的倍数表示：
 
-### 在广播里的意义
+- AM 波段：535 kHz – 1.7 MHz，每秒振动几十万至上百万次。
+- FM 波段：88 – 108 MHz，每秒振动约一亿次。
 
-广播电台的“频率”就是用 Hz 的倍数来表示的：
+### 2.2 波长与传播特性
 
-- **AM 波段**在 **535 kHz – 1.7 MHz** 之间，也就是每秒振动几十万到上百万次。
-- **FM 波段**在 **88 – 108 MHz** 之间，每秒振动约一亿次。
-
-频率越高，波长越短。这也是为什么 FM 的波长比 AM 短得多，传播特性不同：AM 波长长、绕射能力强、覆盖远；FM 波长短、接近视距传播、覆盖范围小但音质好。
-
-简单记：**Hz 就是“每秒多少次”**，广播里说的 100 MHz 就是每秒振动一亿次。
+频率与波长成反比。FM 的波长比 AM 短得多，由此产生不同的传播特性：AM 波长长、绕射能力强、覆盖远；FM 波长短、接近视距传播、覆盖范围小但音质好。
 
 ---
 
-## Q4. 中国电台的波段范围也是这样的吗？
+## 3. 调制方式
 
-不完全一样，中国采用的波段范围与国际上常见的标准略有差异，主要体现在 AM 波段的下限和 FM 波段的起点上。
+### 3.1 AM（调幅）
 
-### AM（中波）波段
+使高频载波的**幅度**随音频信号变化，工作于中频波段（中波），通常为 535 kHz – 1.7 MHz。[-4](https://gxt.hunan.gov.cn/gxt/wxd_ycl/hyzx_ycl/kpyd_ycl/201202/t20120222_8127999.html#1)
 
-中国的中波广播频段为 **526.5 kHz – 1606.5 kHz**。这与之前提到的“535–1705 kHz”（美国标准）不同。中国采用 **9 kHz** 的频道间隔，而美国等地区使用 10 kHz。[-3](https://patentimages.storage.googleapis.com/c1/f7/52/f5a91dadd88819/CN112104100A.pdf#2)[-6](http://www.srrc.org.cn/srrc/pdf/%e5%b7%a5%e4%bf%a1%e9%83%a8%e6%97%a02016379%e5%8f%b7-2%e8%b0%83%e5%b9%85%e5%b9%bf%e6%92%ad%e7%9b%91%e6%b5%8b%e6%96%b9%e6%b3%95.pdf#1)
+- **音质**：带宽较窄，频率响应有限，适合谈话类节目。[-5](https://www.acma.gov.au/sites/default/files/2019-06/future_delivery_of_radio_services_docx.docx#2)[-7](https://www.crms.go.kr/lay1/S1T456C458/contents.do#1)
+- **覆盖**：波长较长，可绕过建筑物与山丘等障碍，并通过地波传播，覆盖范围广，适合大范围或偏远地区广播。[-3](https://iopscience.iop.org/book/mono/978-0-7503-5212-3/chapter/bk978-0-7503-5212-3ch13.pdf#2)[-5](https://www.acma.gov.au/sites/default/files/2019-06/future_delivery_of_radio_services_docx.docx#2)[-8](https://www.ofcom.org.uk/__data/assets/pdf_file/0023/71762/july16_invitation_for_cr_applications_on_am.pdf#1)
+- **抗干扰**：易受电器火花、闪电等幅度噪声污染；夜间易受远处电台同频干扰。[-3](https://iopscience.iop.org/book/mono/978-0-7503-5212-3/chapter/bk978-0-7503-5212-3ch13.pdf#2)[-8](https://www.ofcom.org.uk/__data/assets/pdf_file/0023/71762/july16_invitation_for_cr_applications_on_am.pdf#1)
 
-### FM 波段
+### 3.2 FM（调频）
 
-中国的调频广播频段通常为 **87–108 MHz**（部分资料写作 87.5–108 MHz）。这与之前提到的“88–108 MHz”基本重合，但起点略低。频道间隔同样为 **200 kHz**。[-1](https://gbdsj.gd.gov.cn/dawenku/gb/content/post_4883698.html#1)[-2](https://cloud.kepuchina.cn/h5/detail?id=6969029918801186816#1)[-10](https://patents.google.com/patent/CN103001912B/en#2)
+使高频载波的**频率**随音频信号变化，幅度保持不变，工作于甚高频波段，通常为 88 – 108 MHz。[-4](https://gxt.hunan.gov.cn/gxt/wxd_ycl/hyzx_ycl/kpyd_ycl/201202/t20120222_8127999.html#1)
 
-所以，核心差异在于：**中国 AM 波段的下限更低（526.5 kHz），FM 波段的起点也略低（87 MHz）**，且 AM 频道间隔是 9 kHz 而非 10 kHz。
-
----
-
-## Q5. 电磁波是怎么传播音乐的？
-
-电磁波传播音乐，本质上是把声音信号“装载”到高频电磁波上发射出去，接收端再把它“卸载”还原成声音。整个过程可以拆成发射和接收两条链来看。
-
-### 发射端：声音 → 电信号 → 高频电磁波
-
-1. **声电转换**：话筒把声音的振动变成音频电信号。音频信号的频率很低，大约 20 Hz – 20 kHz，无法直接高效地通过天线辐射出去。
-2. **调制**：把音频信号“装载”到高频载波上。这就是之前说的 AM 和 FM：
-   - **AM**：让高频载波的**幅度**随音频信号变化。
-   - **FM**：让高频载波的**频率**随音频信号变化。
-3. **放大与发射**：调制后的高频信号经功率放大，送到发射天线，以电磁波形式辐射出去。天线尺寸与波长相关，所以 FM 用 MHz 级高频，天线可以做得较小；AM 用 kHz 级，波长长，天线通常较大。
-
-### 接收端：高频电磁波 → 电信号 → 声音
-
-1. **天线接收**：接收天线感应到空间中的电磁波，产生微弱的高频电信号。
-2. **选台（调谐）**：通过 LC 谐振回路选出想要的频率，滤掉其他电台。
-3. **解调**：把音频信号从载波上“卸”下来：
-   - AM 用包络检波，提取幅度变化。
-   - FM 用鉴频器，提取频率变化。
-4. **放大与发声**：解调出的音频信号经放大，驱动扬声器，把电信号变回声波。
-
-### 关键点
-
-- 电磁波本身**不直接携带声音**，它携带的是被音频信号调制过的高频载波。
-- 音乐之所以能还原，是因为调制是可逆的：发射端怎么把音频“装”上去，接收端就怎么“卸”下来。
-- AM 和 FM 的区别只在于“装载方式”不同，最终都要还原成同一类音频电信号去驱动喇叭。
-
-所以，从话筒到喇叭，中间经历的是**声 → 电 → 高频电磁波 → 电 → 声**的转换链，电磁波只是把音频信息“搬运”过空间的载体。
+- **音质**：带宽更大、频率响应更宽，适合音乐节目。[-5](https://www.acma.gov.au/sites/default/files/2019-06/future_delivery_of_radio_services_docx.docx#2)[-7](https://www.crms.go.kr/lay1/S1T456C458/contents.do#1)
+- **抗干扰**：对幅度噪声有很强免疫力，接收更干净。[-3](https://iopscience.iop.org/book/mono/978-0-7503-5212-3/chapter/bk978-0-7503-5212-3ch13.pdf#2)[-5](https://www.acma.gov.au/sites/default/files/2019-06/future_delivery_of_radio_services_docx.docx#2)[-9](https://www.taylorfrancis.com/chapters/mono/10.4324/9780240824628-19/engineering-john-hendricks-bruce-mims?context=ubx#1)
+- **覆盖**：波长较短，以视距传播为主，覆盖范围通常局限于城市及周边；发射天线可做得很小，便于架设在屋顶等位置。[-2](https://www.sciencedirect.com/science/chapter/bookseries/abs/pii/S0065253908611087#1)[-3](https://iopscience.iop.org/book/mono/978-0-7503-5212-3/chapter/bk978-0-7503-5212-3ch13.pdf#2)[-5](https://www.acma.gov.au/sites/default/files/2019-06/future_delivery_of_radio_services_docx.docx#2)
+- **立体声**：更容易实现立体声广播。[-7](https://www.crms.go.kr/lay1/S1T456C458/contents.do#1)[-8](https://www.ofcom.org.uk/__data/assets/pdf_file/0023/71762/july16_invitation_for_cr_applications_on_am.pdf#1)
 
 ---
 
-## Q6. “装”与“卸”具体是怎么协议的？
+## 4. 波段划分与频率指配
 
-“装”与“卸”并没有一份像网络协议那样逐条写明的“协议文本”，而是一套由**数学关系**和**电路物理特性**共同确定的规则。发射端按特定方式改变高频载波的某个参数，接收端就按对应的逆运算把它还原出来。
+### 4.1 划分机制
 
-### AM 的“装”与“卸”：靠包络形状
+波段并非按节目类型分配，而是先由国际电信联盟（ITU）划定广播业务的频率区间，再由各国在区间内按频道间隔分配给具体电台。节目内容与频段之间不存在绑定规则，音质差异是后续自然匹配的结果：FM 音质好，多承载音乐；AM 覆盖远，多承载谈话与新闻。[-4](https://gxt.hunan.gov.cn/gxt/wxd_ycl/hyzx_ycl/kpyd_ycl/201202/t20120222_8127999.html#1)
 
-**“装”（调制）**：让高频载波的**振幅**随音频信号变化。发射出去的波形，其顶部轮廓（包络线）的形状就是原始声音的波形。为了保证接收端能简单还原，广播 AM 会刻意保留一个较强的载波分量，使包络始终为正，不会“削顶”。[-1](https://www.kepuchina.cn/article/articleinfo?business_type=100&ar_id=315619#1)[-6](https://www.sciencedirect.com/topics/computer-science/cascade-connection#6)[-8](http://web.mit.edu/skendig/Public/Classes/Classes/6.003/Lecture%20slides/lec14.pdf#1)
+从历史与技术角度看，AM 广播出现远早于 FM。受早期技术限制，AM 被安排在较低的中频波段（约 535–1705 kHz）；FM 由埃德温·阿姆斯特朗发明，初衷是获得高保真、无静电干扰的音乐广播，因此被安排到更高的甚高频波段（88–108 MHz）。
 
-**“卸”（解调）**：接收端用一个**包络检波器**（最简单的就是二极管加电容）跟踪这个轮廓。它不需要知道载波的确切相位，只要把高频振荡“滤掉”，剩下缓慢变化的包络，就是音频信号。这也是为什么 AM 收音机电路简单、成本低。[-1](https://www.kepuchina.cn/article/articleinfo?business_type=100&ar_id=315619#1)[-3](https://www-teaching.physics.ox.ac.uk/practical_course/rhandbooks/ElectronicsManual.pdf#22)[-6](https://www.sciencedirect.com/topics/computer-science/cascade-connection#6)
+### 4.2 频道间隔与频率指配（以美国 FCC 规则为例）
 
-### FM 的“装”与“卸”：靠频率偏移
+**FM 波段**
 
-**“装”（调制）**：让高频载波的**频率**随音频信号的幅度变化。声音强时，载波频率往一个方向偏；声音弱时，往另一个方向偏。载波的幅度始终保持恒定。[-2](https://cloud.kepuchina.cn/newSearch/imgText?from=1&id=6921838168773246976&is_self=2#1)[-12](https://cloud.kepuchina.cn/newSearch/imgText?from=1&id=6969017119052058624&is_self=2#1)
+- 范围：88.0 – 108.0 MHz，共 100 个频道。
+- 每个频道带宽 200 kHz。
+- 中心频率自 88.1 MHz 起以 0.2 MHz 递增，台标频率以 .1、.3、.5、.7、.9 结尾（如 88.1、88.3、88.5）。[-1](https://www.fcc.gov/media/radio/fm-frequencies-end-odd-decimal#1)
+- 其他国家可能采用偶数小数（如 106.2 MHz）。[-1](https://www.fcc.gov/media/radio/fm-frequencies-end-odd-decimal#1)
 
-**“卸”（解调）**：接收端需要把“频率的变化”重新翻译成“幅度的变化”。典型做法是先通过**限幅器**削掉一切幅度起伏（只留频率信息），再用**鉴频器**把频率偏移量转换成电压高低，还原出音频。这个过程比 AM 的包络检波复杂，但换来的是更强的抗幅度噪声能力。[-5](https://patentimages.storage.googleapis.com/4d/7f/9c/8cd71f8bb7c9b2/CN102307168B.pdf#3)[-7](https://patents.google.com/patent/CN102307168B/en#3)
+**AM 波段**
 
-### 立体声的“附加协议”
+- 范围：540 – 1700 kHz，以 10 kHz 为步进分配（540、550、560……）。[-1](https://www.fcc.gov/media/radio/fm-frequencies-end-odd-decimal#1)
+- 每个电台最大带宽 10 kHz（中心频率上下各 5 kHz）。[-1](https://www.fcc.gov/media/radio/fm-frequencies-end-odd-decimal#1)
+- 欧洲及部分亚洲国家使用 9 kHz 间隔。[-1](https://www.fcc.gov/media/radio/fm-frequencies-end-odd-decimal#1)
 
-FM 立体声还多一层“装”的规则：左、右声道先合成“和信号”（L+R）和“差信号”（L−R）。和信号直接发送；差信号被调制到一个 **38 kHz 的副载波**上。同时，再发送一个 **19 kHz 的导频信号**，告诉接收端“副载波在这里，请按这个相位来解调”。接收端检测到 19 kHz 导频后，倍频出 38 kHz 参考信号，才能把差信号卸下来，再与和信号运算，恢复出左右声道。[-4](https://patents.google.com/patent/WO1989002199A1/en#3)
+具体频率由各国无线电管理机构（如美国 FCC、中国工信部无线电管理局）通过**频率指配**确定，规划时需考虑：
 
-所以，这套“协议”的核心就是：**发射端怎么改，接收端就怎么逆着改**。AM 改幅度，卸幅度；FM 改频率，卸频率；立体声再加一个导频来同步。
+- **同频与邻频干扰**：同一或邻近地区电台不得使用相同或过近的频率。
+- **覆盖范围与功率**：AM 电台按覆盖类型（城市、区域、广域）分配不同功率和频率。[-13](https://www.itu.int/dms_pub/itu-r/md/15/wrs16/c/R15-WRS16-C-0023!!PDF-C.pdf#1)
+- **国际协调**：无线电波跨国传播，相邻国家需协调频率，例如中美洲与加勒比地区的 AM 规划协议 RJ81。[-13](https://www.itu.int/dms_pub/itu-r/md/15/wrs16/c/R15-WRS16-C-0023!!PDF-C.pdf#1)
+
+### 4.3 中国的波段范围
+
+中国采用的波段范围与国际常见标准略有差异：
+
+- **AM（中波）**：526.5 – 1606.5 kHz，频道间隔 9 kHz（不同于美国等地区的 10 kHz）。[-3](https://patentimages.storage.googleapis.com/c1/f7/52/f5a91dadd88819/CN112104100A.pdf#2)[-6](http://www.srrc.org.cn/srrc/pdf/%e5%b7%a5%e4%bf%a1%e9%83%a8%e6%97%a02016379%e5%8f%b7-2%e8%b0%83%e5%b9%85%e5%b9%bf%e6%92%ad%e7%9b%91%e6%b5%8b%e6%96%b9%e6%b3%95.pdf#1)
+- **FM**：87 – 108 MHz（部分资料记作 87.5 – 108 MHz），频道间隔同为 200 kHz。[-1](https://gbdsj.gd.gov.cn/dawenku/gb/content/post_4883698.html#1)[-2](https://cloud.kepuchina.cn/h5/detail?id=6969029918801186816#1)[-10](https://patents.google.com/patent/CN103001912B/en#2)
+
+核心差异：中国 AM 波段下限更低（526.5 kHz），FM 波段起点略低（87 MHz），且 AM 间隔为 9 kHz 而非 10 kHz。
 
 ---
 
-## Q7. 一个 FM 电台就 200 kHz，怎么装下那么多不同的声音？
+## 5. 广播信号链路
 
-这个问题问到了关键点：**200 kHz 不是“装声音的容器”，而是“运载高频信号的通道宽度”**。真正装声音的，是调制后信号所占用的**频谱宽度**，而这个宽度远小于 200 kHz。
+音频信号无法直接由天线高效辐射，需先“装载”到高频载波上发射，接收端再将其“卸载”还原为声音。整体链路为：**声 → 电 → 高频电磁波 → 电 → 声**。
 
-### 先理清：200 kHz 是频道间隔，不是信号带宽
+### 5.1 发射端
 
-一个 FM 电台的频道间隔是 200 kHz，意思是相邻电台的中心频率至少隔开 200 kHz，防止互相干扰。但**这个电台实际发射的信号只占其中一部分**。
+1. **声电转换**：话筒将声音振动转换为音频电信号。音频频率约 20 Hz – 20 kHz，无法直接高效辐射。
+2. **调制**：将音频信号装载到高频载波。AM 改变载波幅度，FM 改变载波频率。
+3. **放大与发射**：调制信号经功率放大后送至发射天线，以电磁波形式辐射。天线尺寸与波长相关，FM 使用 MHz 级高频，天线较小；AM 使用 kHz 级，波长长，天线通常较大。
 
-中国和多数国家采用的 FM 广播标准中，单声道音频带宽约 **15 kHz**，加上立体声副载波和导频，整个调制信号占用的射频带宽大约 **180–200 kHz**——也就是说，一个立体声 FM 电台几乎用满了这个频道间隔。
+### 5.2 接收端
 
-### 那“那么多不同的声音”是怎么装进去的？
+1. **天线接收**：接收天线感应空间中的电磁波，产生微弱高频电信号。
+2. **选台（调谐）**：通过 LC 谐振回路选出目标频率，滤除其他电台。
+3. **解调**：从载波中提取音频信号。AM 采用包络检波提取幅度变化；FM 采用鉴频器提取频率变化。
+4. **放大与发声**：解调后的音频信号经放大驱动扬声器，还原为声波。
 
-关键在这里：**一个电台在同一时刻只播一套节目**，不是把很多路声音同时塞进 200 kHz。你听到的“不同声音”——人声、乐器、和声——在进入发射机之前，已经被**混音成一路音频信号**了。
+电磁波本身不直接携带声音，携带的是被音频信号调制过的高频载波。调制的可逆性保证了接收端能按相反的运算还原音频；AM 与 FM 的区别仅在于装载方式不同，最终均还原为同类音频电信号驱动扬声器。
 
-具体链路是：
+---
 
-1. **多路声音先混合**：话筒、乐器、播放器等多路音频，在调音台里合成一路立体声信号（左、右两个声道）。
-2. **立体声编码**：左、右声道合成“和信号”（L+R）和“差信号”（L−R），差信号搬到 38 kHz 副载波上，再加 19 kHz 导频。这一步把立体声信息压缩进一个复合基带信号，其频率范围大约到 **53 kHz**（15 kHz 音频 + 38 kHz 副载波边带）。
-3. **FM 调制**：这个复合基带信号去调制高频载波的频率。调频后，射频信号占用的带宽由**卡森公式**决定：约等于 2×(频偏 + 最高调制频率)。广播 FM 频偏约 ±75 kHz，最高调制频率约 53 kHz，算下来约 **256 kHz** 的理论上限，实际工程中控制在约 **180–200 kHz** 内。
+## 6. 调制与解调实现
 
-### 为什么“不同声音”不会互相挤掉？
+调制的“装”与“卸”并不存在逐条写明的协议文本，而是由**数学关系**与**电路物理特性**共同确定的规则：发射端以特定方式改变载波参数，接收端执行对应的逆运算。
 
-因为它们在**时间上叠加、在频率上混合**，最终变成一路复合信号。收音机解调后，再按相反顺序拆开：先取出和信号，用导频同步出 38 kHz 参考，解出差信号，最后运算恢复左、右声道。你听到的“很多声音同时存在”，是混音的结果，不是多路独立传输。
+### 6.1 AM：包络调制与包络检波
 
-所以，200 kHz 的频道里装的是**一路立体声节目**，不是几十路声音。多路声音在发射前就已经合并成一路了。
+- **调制**：使载波振幅随音频信号变化，发射波形的包络线形状即原始声音波形。广播 AM 刻意保留较强载波分量，使包络始终为正、不发生削顶。[-1](https://www.kepuchina.cn/article/articleinfo?business_type=100&ar_id=315619#1)[-6](https://www.sciencedirect.com/topics/computer-science/cascade-connection#6)[-8](http://web.mit.edu/skendig/Public/Classes/Classes/6.003/Lecture%20slides/lec14.pdf#1)
+- **解调**：使用包络检波器（最简单形式为二极管加电容）跟踪包络轮廓。该方式无需获知载波确切相位，滤除高频振荡后即得到音频信号，因此 AM 收音机电路简单、成本低。[-1](https://www.kepuchina.cn/article/articleinfo?business_type=100&ar_id=315619#1)[-3](https://www-teaching.physics.ox.ac.uk/practical_course/rhandbooks/ElectronicsManual.pdf#22)[-6](https://www.sciencedirect.com/topics/computer-science/cascade-connection#6)
+
+### 6.2 FM：频率偏移与鉴频
+
+- **调制**：使载波频率随音频信号幅度变化——声音强时频率向一个方向偏移，声音弱时向相反方向偏移，载波幅度保持恒定。[-2](https://cloud.kepuchina.cn/newSearch/imgText?from=1&id=6921838168773246976&is_self=2#1)[-12](https://cloud.kepuchina.cn/newSearch/imgText?from=1&id=6969017119052058624&is_self=2#1)
+- **解调**：先将“频率变化”转换为“幅度变化”。典型做法是用限幅器削去幅度起伏（仅保留频率信息），再由鉴频器把频率偏移量转换为电压高低。该过程比包络检波复杂，但换来更强的抗幅度噪声能力。[-5](https://patentimages.storage.googleapis.com/4d/7f/9c/8cd71f8bb7c9b2/CN102307168B.pdf#3)[-7](https://patents.google.com/patent/CN102307168B/en#3)
+
+### 6.3 FM 立体声编码
+
+左右声道先合成为“和信号”（L+R）与“差信号”（L−R）：和信号直接发送；差信号调制到 **38 kHz 副载波**上；同时发送 **19 kHz 导频信号**，用于指示副载波位置及解调相位。接收端检测到导频后倍频出 38 kHz 参考信号，解出差信号并与和信号运算，恢复左右声道。[-4](https://patents.google.com/patent/WO1989002199A1/en#3)
+
+---
+
+## 7. 带宽分析
+
+### 7.1 频道间隔与信号带宽
+
+200 kHz 是 FM 的**频道间隔**，即相邻电台中心频率的最小间隔，用于防止干扰；它并非“装声音的容器”。电台实际发射信号只占用其中一部分频谱。
+
+在单声道音频带宽约 15 kHz 的基础上，加上立体声副载波与导频，调制信号占用的射频带宽约为 180–200 kHz，即一个立体声 FM 电台几乎用满频道间隔。
+
+### 7.2 复合基带信号的构成
+
+一个电台在同一时刻只播一套节目。人声、乐器、和声等多路声音在发射前已由调音台混音为一路立体声信号，而非多路独立传输。处理链路为：
+
+1. **多路声音混合**：话筒、乐器、播放器等音频在调音台合成为一路立体声信号（左右两个声道）。
+2. **立体声编码**：左右声道合成为和信号（L+R）与差信号（L−R），差信号搬移到 38 kHz 副载波，并加入 19 kHz 导频，形成频率范围约至 53 kHz 的复合基带信号（15 kHz 音频 + 38 kHz 副载波边带）。
+3. **FM 调制**：复合基带信号调制高频载波的频率，得到射频信号。
+
+### 7.3 卡森公式与带宽估算
+
+调频信号的射频带宽由卡森公式决定：
+
+```
+B ≈ 2 × (频偏 + 最高调制频率)
+```
+
+广播 FM 频偏约 ±75 kHz，最高调制频率约 53 kHz，理论上限约 256 kHz；实际工程中控制在约 180–200 kHz 内。
+
+### 7.4 结论
+
+各路声音在时间上叠加、在频率上混合，最终形成一路复合信号。接收端按相反顺序拆解：取出和信号，利用导频同步出 38 kHz 参考，解出差信号，再运算恢复左右声道。所谓“很多声音同时存在”是混音的结果，而非多路独立传输；200 kHz 频道承载的是一路立体声节目。
+
+---
+
+## 8. 小结
+
+FM 与 AM 的选择是音质/抗干扰能力与覆盖范围之间的权衡：FM 音质好、抗干扰强，适合城市音乐广播；AM 覆盖远、绕射能力强，适合大范围覆盖与谈话节目。二者的波段由监管机构统一规划，与节目内容无直接绑定关系。调制与解调互为逆运算，构成了从声音到电磁波再回到声音的完整可逆链路。
+
+> 原始对话引用了约 15 个网页资料，相关来源链接已在正文中保留。
