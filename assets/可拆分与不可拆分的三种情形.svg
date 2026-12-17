@@ -1,0 +1,35 @@
+<svg width="100%" viewBox="0 0 680 366" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>声音混合可拆分与不可拆分的三种情形</title>
+<desc>对比频分复用可拆分、和差编码可拆分、单声道幅度混合不可拆分三种情形。</desc>
+<style>
+  :root {
+    --foreground: #1f2430; --muted-foreground: #5b6472; --border: #cbd2dc; --bg-secondary: #f5f7fa;
+    --green-bg: #f0fdf4; --green-border: #86efac; --green-text: #14532d; --green-sub: #15803d;
+    --red-bg: #fef2f2; --red-border: #fca5a5; --red-text: #7f1d1d; --red-sub: #b91c1c;
+  }
+  .tt { font: 500 13px system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; }
+  .lb { font: 400 12px system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; }
+  .hd { font: 500 14px system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; }
+  .box { fill: var(--bg-secondary); stroke: var(--border); }
+</style>
+
+<text class="hd" x="40" y="28" fill="var(--foreground)">能否拆分，取决于混合前是否保留了可区分的维度</text>
+
+<rect x="40" y="46" width="600" height="82" rx="10" fill="var(--green-bg)" stroke="var(--green-border)" stroke-width="0.5"/>
+<text class="tt" x="58" y="68" fill="var(--green-text)">情形一 · 频分复用 —— 可拆分</text>
+<text class="lb" x="58" y="90" fill="var(--green-sub)">各信号占据不同频段，混合后仍能用滤波器按频率分开</text>
+<text class="lb" x="58" y="110" fill="var(--green-sub)">例：FM 立体声的和信号在 0–15 kHz、差信号在 38 kHz、导频在 19 kHz</text>
+
+<rect x="40" y="140" width="600" height="82" rx="10" fill="var(--green-bg)" stroke="var(--green-border)" stroke-width="0.5"/>
+<text class="tt" x="58" y="162" fill="var(--green-text)">情形二 · 和差可逆变换 —— 可拆分</text>
+<text class="lb" x="58" y="184" fill="var(--green-sub)">M=L+R、S=L−R 是线性可逆变换，信息一点没丢</text>
+<text class="lb" x="58" y="204" fill="var(--green-sub)">接收端做 L=(M+S)/2、R=(M−S)/2 即可无损还原</text>
+
+<rect x="40" y="234" width="600" height="82" rx="10" fill="var(--red-bg)" stroke="var(--red-border)" stroke-width="0.5"/>
+<text class="tt" x="58" y="256" fill="var(--red-text)">情形三 · 单声道幅度混合 —— 不可拆分</text>
+<text class="lb" x="58" y="278" fill="var(--red-sub)">v(t)=v₁(t)+v₂(t) 有无穷多组解，无法唯一还原各声源</text>
+<text class="lb" x="58" y="298" fill="var(--red-sub)">人声与乐器在调音台混成一路后，接收端无法把它俩分开</text>
+
+<rect class="box" x="40" y="332" width="600" height="26" rx="8" stroke-width="0.5"/>
+<text class="lb" x="58" y="349" fill="var(--foreground)">要把已混合的多路声音重新分轨，属于盲源分离问题——没有额外信息就无法无损还原。</text>
+</svg>
